@@ -1,0 +1,12 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 180">
+  <rect width="500" height="180" rx="15" fill="#ffffff"/>
+  <circle cx="80" cy="65" r="48" fill="#12345a"/>
+  <path d="M38 85 Q80 30 122 85 L122 100 Q80 65 38 100Z" fill="#16a34a"/>
+  <circle cx="80" cy="43" r="12" fill="#ffffff"/>
+  <path d="M80 57 L65 83 L80 76 L95 83Z" fill="#ffffff"/>
+  <text x="145" y="65" font-size="37" font-weight="bold" fill="#12345a">Empower</text>
+  <text x="145" y="105" font-size="34" font-weight="bold" fill="#16a34a">Sierra Leone</text>
+  <text x="145" y="135" font-size="15" fill="#12345a">Empowering Communities.</text>
+  <text x="145" y="155" font-size="15" fill="#12345a">Creating Opportunities.</text>
+</svg>
