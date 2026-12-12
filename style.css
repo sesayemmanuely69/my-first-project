@@ -536,4 +536,38 @@ footer p {
     color: #16834a;
     font-weight: bold;
     font-size: 16px;
+}#contact
+/* Leadership Team */
+#leadership {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.leadership-container {
+    max-width: 1100px;
+    margin: 30px auto 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.leader-card {
+    background: #f4f7fb;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.leader-photo {
+    width: 100%;
+    height: 190px;
+    background: #dce5ee;
+    border: 2px dashed #8da2b5;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #52677a;
+    font-weight: bold;
+    margin-bottom: 15px;
 }
