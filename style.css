@@ -487,3 +487,53 @@ footer {
 footer p {
     margin: 8px 0;
 }
+/* Contact Form Styling */
+#contact-form {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: #f4f7fb;
+    border-radius: 12px;
+    text-align: left;
+}
+
+#contact-form label {
+    display: block;
+    margin: 15px 0 8px;
+    color: #12345a;
+    font-weight: bold;
+}
+
+#contact-form input,
+#contact-form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+}
+
+#contact-form textarea {
+    resize: vertical;
+}
+
+#contact-form button {
+    margin-top: 20px;
+    border: none;
+    cursor: pointer;
+}
+/* Contact Form Focus Effect */
+#contact-form input:focus,
+#contact-form textarea:focus {
+    outline: none;
+    border: 2px solid #16834a;
+    box-shadow: 0 0 5px rgba(22, 131, 74, 0.3);
+}
+/* Contact Form Status Message */
+#form-status {
+    margin-top: 15px;
+    color: #16834a;
+    font-weight: bold;
+    font-size: 16px;
+}
