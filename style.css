@@ -708,3 +708,24 @@ footer p {
     border-radius: 12px;
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
 }
+/* Social Media Section */
+#social-media {
+    padding: 60px 20px;
+    text-align: center;
+    background: #f4f7fb;
+}
+
+.social-container {
+    max-width: 1000px;
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.social-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
