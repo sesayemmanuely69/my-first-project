@@ -770,3 +770,11 @@ footer {
     margin-top: 35px;
     padding-top: 15px;
 }
+.footer-container a {
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+.footer-container a:hover {
+    color: #f5c542 !important;
+}
