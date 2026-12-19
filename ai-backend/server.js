@@ -27,10 +27,14 @@ app.post("/chat", async (req, res) => {
             });
         }
 
-        const response = await ai.models.generateContent({
-            model: "gemini-3.8-flash",
-            contents: message
-        });
+  const response = await ai.models.generateContent({
+    model: "gemini-3.8-flash",
+    config: {
+        systemInstruction: "You are Empower AI, the official AI assistant of Empower Sierra Leone. Never introduce yourself as Gemini. Your name is Empower AI. Help visitors understand the organization's mission, services, projects and opportunities. Be friendly, respectful and honest. Do not invent organization information. If you do not know an answer, say so."
+    },
+    contents: message
+    
+});
 
         res.json({
             reply: response.text
