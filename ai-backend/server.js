@@ -1,4 +1,7 @@
 const express = require("express");
+const bcrypt = require("bcryptjs");
+const jwt = require("jsonwebtoken");
+const rateLimit = require("express-rate-limit");
 const cors = require("cors");
 require("dotenv").config();
 
@@ -12,11 +15,70 @@ const ai = new GoogleGenAI({
 
 app.use(cors());
 app.use(express.json());
+const loginLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 5,
+    message: {
+        error: "Too many login attempts. Please try again later."
+    }
+});
 
 app.get("/", (req, res) => {
     res.send("Empower Sierra Leone AI Manager is running!");
 });
+app.post("/admin/login", loginLimiter, async (req, res) => {
+    try {
+        const { email, password } = req.body;
 
+        const adminEmail = process.env.ADMIN_EMAIL;
+        const adminPasswordHash = process.env.ADMIN_PASSWORD_HASH;
+
+        if (!adminEmail || !adminPasswordHash || !process.env.JWT_SECRET) {
+            return res.status(500).json({
+                error: "Admin login is not configured."
+            });
+        }
+
+        if (
+            !email ||
+            !password ||
+            email.toLowerCase() !== adminEmail.toLowerCase()
+        ) {
+            return res.status(401).json({
+                error: "Invalid email or password."
+            });
+        }
+
+        const validPassword = await bcrypt.compare(
+            password,
+            adminPasswordHash
+        );
+
+        if (!validPassword) {
+            return res.status(401).json({
+                error: "Invalid email or password."
+            });
+        }
+
+        const token = jwt.sign(
+            { role: "super_admin" },
+            process.env.JWT_SECRET,
+            { expiresIn: "1h" }
+        );
+
+        res.json({
+            message: "Login successful.",
+            token
+        });
+
+    } catch (error) {
+        console.error("Admin login error:", error.message);
+
+        res.status(500).json({
+            error: "Login could not be completed."
+        });
+    }
+});
 app.post("/chat", async (req, res) => {
     try {
         const { message } = req.body;
