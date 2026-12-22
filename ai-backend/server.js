@@ -42,7 +42,7 @@ app.post("/admin/login", loginLimiter, async (req, res) => {
         if (
             !email ||
             !password ||
-            email.toLowerCase() !== adminEmail.toLowerCase()
+         email.trim().toLowerCase() !== adminEmail.trim().toLowerCase()
         ) {
             return res.status(401).json({
                 error: "Invalid email or password."
