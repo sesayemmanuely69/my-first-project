@@ -79,6 +79,43 @@ app.post("/admin/login", loginLimiter, async (req, res) => {
         });
     }
 });
+
+function requireAdmin(req, res, next) {
+    const authHeader = req.headers.authorization;
+
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+        return res.status(401).json({
+            error: "Access denied. Please sign in."
+        });
+    }
+
+    const token = authHeader.split(" ")[1];
+
+    try {
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+        if (decoded.role !== "super_admin") {
+            return res.status(403).json({
+                error: "You are not authorized."
+            });
+        }
+
+        req.admin = decoded;
+        next();
+
+    } catch (error) {
+        return res.status(401).json({
+            error: "Invalid or expired login session."
+        });
+    }
+}
+
+app.get("/admin/dashboard", requireAdmin, (req, res) => {
+    res.json({
+        message: "Welcome to Empower AI Admin Dashboard.",
+        role: req.admin.role
+    });
+});
 app.post("/chat", async (req, res) => {
     try {
         const { message } = req.body;

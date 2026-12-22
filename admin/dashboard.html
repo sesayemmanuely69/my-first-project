@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empower AI Admin Dashboard</title>
+</head>
+<body>
+
+    <h1>Empower AI</h1>
+    <h2>Admin Dashboard</h2>
+
+    <p>Welcome to the Empower Sierra Leone administration area.</p>
+
+    <button id="logoutButton">Sign Out</button>
+
+  <script>
+const API_URL = "https://empower-ai-backend.onrender.com";
+const token = sessionStorage.getItem("adminToken");
+
+async function verifyAdmin() {
+    if (!token) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    try {
+        const response = await fetch(API_URL + "/admin/dashboard", {
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        });
+
+        if (!response.ok) {
+            sessionStorage.removeItem("adminToken");
+            window.location.href = "login.html";
+            return;
+        }
+
+        const data = await response.json();
+        document.querySelector("p").textContent = data.message;
+
+    } catch (error) {
+        document.querySelector("p").textContent =
+            "Unable to verify your login. Please try again.";
+    }
+}
+
+verifyAdmin();
+
+document.getElementById("logoutButton").addEventListener("click", function() {
+    sessionStorage.removeItem("adminToken");
+    window.location.href = "login.html";
+});
+</script>
+
+</body>
+</html>
