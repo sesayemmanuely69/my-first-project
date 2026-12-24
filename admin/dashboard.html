@@ -4,14 +4,210 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Empower AI Admin Dashboard</title>
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+        margin: 0;
+        padding: 25px;
+        color: #222;
+    }
+
+    h1 {
+        color: #14532d;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        background: #14532d;
+        padding: 18px;
+        border-radius: 8px;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    section {
+        background: white;
+        padding: 22px;
+        margin-top: 20px;
+        border-radius: 8px;
+    }
+    .dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 5px solid #14532d;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.card h3 {
+    color: #14532d;
+}
+
+.card p {
+    font-size: 22px;
+    font-weight: bold;
+}
+</style>
 </head>
 <body>
 
     <h1>Empower AI</h1>
     <h2>Admin Dashboard</h2>
 
-    <p>Welcome to the Empower Sierra Leone administration area.</p>
+    <p>Welcome to your Empower Sierra Leone management centre.</p>
+    <nav>
+    <a href="#overview">Overview</a>
+    <a href="#organization">Organization</a>
+    <a href="#team">Team Management</a>
+    <a href="#programs">Programs</a>
+    <a href="#projects">Projects</a>
+    <a href="#news">News & Announcements</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+    <a href="#reports">Reports</a>
+    <a href="#users">User Management</a>
+    <a href="#security">Security Management</a>
+    <a href="#ai-assistant">AI Assistant</a>
+    <a href="#website">Website Management</a>
+    <a href="#settings">Settings</a>
+</nav>
+<section id="overview">
+    <h2>Overview</h2>
+    <div class="dashboard-cards">
+    <div class="card">
+        <h3>Total Projects</h3>
+        <p>0</p>
+    </div>
 
+    <div class="card">
+        <h3>Active Programs</h3>
+        <p>0</p>
+    </div>
+
+    <div class="card">
+        <h3>Team Members</h3>
+        <p>0</p>
+    </div>
+
+    <div class="card">
+        <h3>Community Impact</h3>
+        <p>Not yet updated</p>
+    </div>
+</div>
+    <p>Welcome to your organization management dashboard.</p>
+</section>
+<section id="organization">
+    <h2>Organization Management</h2>
+    <p>Manage Empower Sierra Leone organization information.</p>
+</section>
+<section id="team">
+    <h2>Team Management</h2>
+    <p>Manage your organization team members.</p>
+
+    <div class="card">
+        <h3>Team Directory</h3>
+        <p>Team member information will appear here.</p>
+    </div>
+</section>
+<section id="programs">
+    <h2>Programs Management</h2>
+    <p>Manage the programs and activities of Empower Sierra Leone.</p>
+
+    <div class="card">
+        <h3>Our Programs</h3>
+        <p>Program information will appear here.</p>
+    </div>
+</section>
+<section id="projects">
+    <h2>Projects Management</h2>
+    <p>Manage Empower Sierra Leone projects and activities.</p>
+
+    <div class="card">
+        <h3>Our Projects</h3>
+        <p>Project information will appear here.</p>
+    </div>
+</section>
+<section id="news">
+    <h2>News & Announcements</h2>
+    <p>Manage organization news and public announcements.</p>
+
+    <div class="card">
+        <h3>Latest Updates</h3>
+        <p>News and announcements will appear here.</p>
+    </div>
+</section>
+<section id="gallery">
+    <h2>Gallery Management</h2>
+    <p>Manage organization photos and community activities.</p>
+
+    <div class="card">
+        <h3>Photo Gallery</h3>
+        <p>Gallery images will appear here.</p>
+    </div>
+</section>
+<section id="contact">
+    <h2>Contact Management</h2>
+    <p>Manage public contact information for Empower Sierra Leone.</p>
+
+    <div class="card">
+        <h3>Contact Information</h3>
+        <p>Contact details will appear here.</p>
+    </div>
+</section>
+<section id="reports">
+    <h2>Reports Management</h2>
+    <p>View summaries of projects, programs and organization activities.</p>
+
+    <div class="card">
+        <h3>Organization Reports</h3>
+        <p>Reports will appear here.</p>
+    </div>
+</section>
+<section id="users">
+    <h2>User Management</h2>
+    <p>Manage authorized users of the Empower AI system.</p>
+
+    <div class="card">
+        <h3>Dashboard Users</h3>
+        <p>User information will appear here.</p>
+    </div>
+</section>
+<section id="security">
+    <h2>Security Management</h2>
+    <p>Review dashboard security settings and access controls.</p>
+
+    <div class="card">
+        <h3>Admin Security</h3>
+        <p>Security information will appear here.</p>
+    </div>
+</section>
+<section id="ai-assistant">
+    <h2>AI Assistant</h2>
+    <p>Manage the Empower Sierra Leone AI assistant.</p>
+    <a href="../ai-chat.html">Open AI Assistant</a>
+</section>
+<section id="website">
+    <h2>Website Management</h2>
+    <p>Manage website content, projects, news and announcements.</p>
+</section>
+<section id="website">
+    <h2>Website Management</h2>
+    <p>Manage website content, projects, news and announcements.</p>
+</section>
     <button id="logoutButton">Sign Out</button>
 
   <script>
